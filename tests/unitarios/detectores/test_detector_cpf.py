@@ -1,7 +1,7 @@
 import pytest
 
-from src.anonimizador.detectores.detector_cpf import cpf_valido, detectar_cpfs
-from src.anonimizador.nucleo.utils import extrair_digitos, todos_digitos_iguais
+from anonimizador.detectores.detector_cpf import cpf_valido, detectar_cpfs
+from anonimizador.nucleo.utils import extrair_digitos, todos_digitos_iguais
 
 
 def valores(resultado):

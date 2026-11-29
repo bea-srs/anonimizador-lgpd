@@ -1,10 +1,10 @@
 import pytest
 
-from src.anonimizador.detectores.detector_cep import (
+from anonimizador.detectores.detector_cep import (
     cep_valido,
     detectar_ceps,
 )
-from src.anonimizador.nucleo.utils import extrair_digitos
+from anonimizador.nucleo.utils import extrair_digitos
 
 
 def valores(resultado):
