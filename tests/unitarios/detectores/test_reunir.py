@@ -1,5 +1,5 @@
-from anonimizador.detectores.reunir import reunir_entidades
-from anonimizador.nucleo.entidade import TipoDado
+from detectores.reunir import reunir_entidades
+from nucleo.entidade import TipoDado
 
 # Um texto com os 5 tipos de dado, já na ordem em que aparecem
 TEXTO_COMPLETO = (

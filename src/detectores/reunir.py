@@ -1,12 +1,12 @@
 from dataclasses import replace
 
-from anonimizador.detectores.detector_cep import detectar_ceps
-from anonimizador.detectores.detector_cpf import detectar_cpfs
-from anonimizador.detectores.detector_data import detectar_datas_nascimento
-from anonimizador.detectores.detector_email import detectar_emails
-from anonimizador.detectores.detector_numero_tel import detectar_telefones
-from anonimizador.nucleo.adaptador import adaptar_ocorrencias
-from anonimizador.nucleo.entidade import Entidade, TipoDado
+from detectores.detector_cep import detectar_ceps
+from detectores.detector_cpf import detectar_cpfs
+from detectores.detector_data import detectar_datas_nascimento
+from detectores.detector_email import detectar_emails
+from detectores.detector_numero_tel import detectar_telefones
+from nucleo.adaptador import adaptar_ocorrencias
+from nucleo.entidade import Entidade, TipoDado
 
 # Cada detector junto do tipo que ele produz.
 # Para incluir um detector novo no futuro, basta somar uma linha aqui.

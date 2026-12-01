@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass
 
-from anonimizador.nucleo.tipo_dados import TipoDado
+from nucleo.Enums import TipoDado
 
 
 # Imutável para evitar alterações acidentais após a validação dos índices

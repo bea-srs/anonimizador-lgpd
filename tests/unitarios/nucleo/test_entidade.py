@@ -3,7 +3,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from anonimizador.nucleo.entidade import Entidade, TipoDado
+from nucleo.entidade import Entidade, TipoDado
 
 json.dumps({"nome": "Ana", "idade": 30})
 # '{"nome": "Ana", "idade": 30}'

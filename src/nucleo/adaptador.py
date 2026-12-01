@@ -1,6 +1,6 @@
-from anonimizador.nucleo.deteccao import Ocorrencia
-from anonimizador.nucleo.entidade import Entidade
-from anonimizador.nucleo.tipo_dados import TipoDado
+from nucleo.deteccao import Ocorrencia
+from nucleo.entidade import Entidade
+from nucleo.Enums import TipoDado
 
 
 def adaptar_ocorrencias(

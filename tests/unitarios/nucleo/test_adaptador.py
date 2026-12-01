@@ -1,6 +1,6 @@
-from anonimizador.detectores.detector_cpf import detectar_cpfs
-from anonimizador.nucleo.adaptador import adaptar_ocorrencias
-from anonimizador.nucleo.tipo_dados import TipoDado
+from detectores.detector_cpf import detectar_cpfs
+from nucleo.adaptador import adaptar_ocorrencias
+from nucleo.Enums import TipoDado
 
 # --- ids ---
 

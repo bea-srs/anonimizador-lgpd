@@ -1,8 +1,8 @@
 import re
 from collections.abc import Iterator
 
-from anonimizador.nucleo.deteccao import Ocorrencia, coletar_ocorrencias
-from anonimizador.nucleo.utils import extrair_digitos, todos_digitos_iguais
+from nucleo.deteccao import Ocorrencia, coletar_ocorrencias
+from nucleo.utils import extrair_digitos, todos_digitos_iguais
 
 
 def cpf_valido(cpf: str) -> bool:

@@ -7,3 +7,10 @@ class TipoDado(StrEnum):
     CEP = "cep"
     NUMERO_TEL = "numero_tel"
     EMAIL = "email"
+
+
+class TipoAcao(StrEnum):
+    MASCARAR = "mascarar"
+    PSEUDONIMIZAR = "pseudonimizar"
+    ANONIMIZAR = "anonimizar"
+    MANTER = "manter"
