@@ -1,6 +1,6 @@
 from detectores.detector_cpf import detectar_cpfs
 from nucleo.adaptador import adaptar_ocorrencias
-from nucleo.Enums import TipoDado
+from nucleo.enums import TipoDado
 
 # --- ids ---
 

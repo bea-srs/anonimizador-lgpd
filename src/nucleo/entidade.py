@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass
 
-from nucleo.Enums import TipoDado
+from nucleo.enums import TipoDado
 
 
 # Imutável para evitar alterações acidentais após a validação dos índices

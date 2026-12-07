@@ -1,6 +1,6 @@
 from nucleo.deteccao import Ocorrencia
 from nucleo.entidade import Entidade
-from nucleo.Enums import TipoDado
+from nucleo.enums import TipoDado
 
 
 def adaptar_ocorrencias(
