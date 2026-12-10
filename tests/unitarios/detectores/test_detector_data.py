@@ -2,11 +2,11 @@ from datetime import date, timedelta
 
 import pytest
 
-from anonimizador.detectores.detector_data import (
+from detectores.detector_data import (
     data_valida,
     detectar_datas_nascimento,
 )
-from anonimizador.nucleo.utils import extrair_digitos
+from nucleo.utils import extrair_digitos
 
 
 def valores(resultado):

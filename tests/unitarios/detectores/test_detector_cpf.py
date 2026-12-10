@@ -1,24 +1,10 @@
 import pytest
 
-from anonimizador.detectores.detector_cpf import cpf_valido, detectar_cpfs
-from anonimizador.nucleo.utils import extrair_digitos, todos_digitos_iguais
+from detectores.detector_cpf import cpf_valido, detectar_cpfs
 
 
 def valores(resultado):
     return [valor for valor, _, _ in resultado]
-
-
-# --- helpers de utils ---
-
-
-@pytest.mark.parametrize("sequencia", ["00000000000", "11111111111", "99999999"])
-def test_todos_digitos_iguais_verdadeiro(sequencia):
-    assert todos_digitos_iguais(sequencia) is True
-
-
-@pytest.mark.parametrize("sequencia", ["03393226088", "11111111112", ""])
-def test_todos_digitos_iguais_falso(sequencia):
-    assert todos_digitos_iguais(sequencia) is False
 
 
 # --- cpf_valido ---
@@ -78,7 +64,6 @@ def test_detecta_formatos_validos(texto, esperado):
     resultado = detectar_cpfs(texto)
     assert len(resultado) == 1
     assert resultado[0][0] == esperado
-    assert extrair_digitos(resultado[0][0]) == "03393226088"
 
 
 @pytest.mark.parametrize(

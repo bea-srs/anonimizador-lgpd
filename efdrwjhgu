@@ -1,0 +1,110 @@
+[1mdiff --git a/src/nucleo/decisao.py b/src/nucleo/decisao.py[m
+[1mindex e49171b..93989c6 100644[m
+[1m--- a/src/nucleo/decisao.py[m
+[1m+++ b/src/nucleo/decisao.py[m
+[36m@@ -1,23 +1,20 @@[m
+[31m-from dataclasses import dataclass, field[m
+[31m-from nucleo.enums import TipoAcao[m
+ from collections.abc import Mapping[m
+[32m+[m[32mfrom dataclasses import dataclass, field[m
+ from types import MappingProxyType[m
+ [m
+[32m+[m[32mfrom nucleo.enums import TipoAcao[m
+[32m+[m
+ [m
+ @dataclass(frozen=True)[m
+ class Decisoes:[m
+[31m-     [m
+     # Escolhas individuais: id da entidade -> ação.[m
+     # Mapping = "algo que se lê como dicionário" (o campo vira somente leitura)[m
+     por_id: Mapping[str, TipoAcao] = field(default_factory=dict)[m
+ [m
+     # Uma ação que vale para todas as ocorrências, ou None se o usuário não escolheu[m
+[31m-    para_todas: TipoAcao| None = None[m
+[31m-[m
+[31m-[m
+[32m+[m[32m    para_todas: TipoAcao | None = None[m
+ [m
+     def __post_init__(self) -> None:[m
+[31m-[m
+         # Roda uma vez, logo depois de o objeto ser criado.[m
+ [m
+         # 1) Cópia: isola o objeto do dicionário original que veio de fora[m
+[36m@@ -31,7 +28,6 @@[m [mclass Decisoes:[m
+ [m
+ [m
+ def decidir(id_entidade: str, decisoes: Decisoes) -> TipoAcao:[m
+[31m-[m
+     # Fila de precedência: o mais específico vem primeiro.[m
+     # 1º: o usuário escolheu algo para esta ocorrência[m
+     if id_entidade in decisoes.por_id:[m
+[36m@@ -43,4 +39,4 @@[m [mdef decidir(id_entidade: str, decisoes: Decisoes) -> TipoAcao:[m
+ [m
+     # 3º: nenhuma escolha. Padrão seguro: nunca expor sem o usuário pedir.[m
+     # MANTER só sai se foi escolhido explicitamente.[m
+[31m-    return TipoAcao.MASCARAR[m
+\ No newline at end of file[m
+[32m+[m[32m    return TipoAcao.MASCARAR[m
+[1mdiff --git a/tests/unitarios/detectores/test_detector_cpf.py b/tests/unitarios/detectores/test_detector_cpf.py[m
+[1mindex 9d68e7d..6894c29 100644[m
+[1m--- a/tests/unitarios/detectores/test_detector_cpf.py[m
+[1m+++ b/tests/unitarios/detectores/test_detector_cpf.py[m
+[36m@@ -3,7 +3,6 @@[m [mimport pytest[m
+ from detectores.detector_cpf import cpf_valido, detectar_cpfs[m
+ [m
+ [m
+[31m-[m
+ def valores(resultado):[m
+     return [valor for valor, _, _ in resultado][m
+ [m
+[36m@@ -65,7 +64,6 @@[m [mdef test_detecta_formatos_validos(texto, esperado):[m
+     resultado = detectar_cpfs(texto)[m
+     assert len(resultado) == 1[m
+     assert resultado[0][0] == esperado[m
+[31m-    [m
+ [m
+ [m
+ @pytest.mark.parametrize([m
+[1mdiff --git a/tests/unitarios/nucleo/test_decisao.py b/tests/unitarios/nucleo/test_decisao.py[m
+[1mindex fb1df96..dcf657e 100644[m
+[1m--- a/tests/unitarios/nucleo/test_decisao.py[m
+[1m+++ b/tests/unitarios/nucleo/test_decisao.py[m
+[36m@@ -64,4 +64,4 @@[m [mdef test_alterar_original_nao_afeta_decisoes():[m
+     decisoes = Decisoes(por_id=original)[m
+     original["6"] = TipoAcao.ANONIMIZAR  # muda uma escolha que já existia[m
+     # Continua MANTER. Não coincide com o padrão (MASCARAR), então não é sorte[m
+[31m-    assert decidir("6", decisoes) == TipoAcao.MANTER[m
+\ No newline at end of file[m
+[32m+[m[32m    assert decidir("6", decisoes) == TipoAcao.MANTER[m
+[1mdiff --git a/tests/unitarios/nucleo/test_utis.py b/tests/unitarios/nucleo/test_utis.py[m
+[1mindex 887df76..520635d 100644[m
+[1m--- a/tests/unitarios/nucleo/test_utis.py[m
+[1m+++ b/tests/unitarios/nucleo/test_utis.py[m
+[36m@@ -1,4 +1,5 @@[m
+ import pytest[m
+[32m+[m
+ from nucleo.utils import extrair_digitos, todos_digitos_iguais[m
+ [m
+ [m
+[36m@@ -11,10 +12,14 @@[m [mdef test_todos_digitos_iguais_verdadeiro(sequencia):[m
+ def test_todos_digitos_iguais_falso(sequencia):[m
+     assert todos_digitos_iguais(sequencia) is False[m
+ [m
+[31m-@pytest.mark.parametrize("texto, esperado", [[m
+[31m-    ("portador(a) do CPF nº 113.224.678-46", "11322467846"),[m
+[31m-    ("contato: (11) 99123-4567", "11991234567"),[m
+[31m-    ("cep: 04578-999", "04578999"),[m
+[31m-])[m
+[32m+[m
+[32m+[m[32m@pytest.mark.parametrize([m
+[32m+[m[32m    "texto, esperado",[m
+[32m+[m[32m    [[m
+[32m+[m[32m        ("portador(a) do CPF nº 113.224.678-46", "11322467846"),[m
+[32m+[m[32m        ("contato: (11) 99123-4567", "11991234567"),[m
+[32m+[m[32m        ("cep: 04578-999", "04578999"),[m
+[32m+[m[32m    ],[m
+[32m+[m[32m)[m
+ def test_extrair_digitados(texto, esperado):[m
+[31m-    assert extrair_digitos(texto) == esperado[m
+\ No newline at end of file[m
+[32m+[m[32m    assert extrair_digitos(texto) == esperado[m

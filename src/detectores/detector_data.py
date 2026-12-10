@@ -1,7 +1,7 @@
 import re
 from datetime import date
 
-from anonimizador.nucleo.deteccao import Ocorrencia, coletar_ocorrencias
+from nucleo.deteccao import Ocorrencia, coletar_ocorrencias
 
 # Compilado uma vez só (mais eficiente que recompilar a cada chamada)
 # Alternativa 1: dia, mês e ano (15/05/1990 ou 15.05.90)

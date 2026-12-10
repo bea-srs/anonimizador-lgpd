@@ -1,11 +1,11 @@
 import pytest
 
-from anonimizador.detectores.detector_numero_tel import (
+from detectores.detector_numero_tel import (
     detectar_telefones,
     remover_codigo_pais,
     telefone_valido,
 )
-from anonimizador.nucleo.utils import extrair_digitos
+from nucleo.utils import extrair_digitos
 
 
 def valores(resultado):

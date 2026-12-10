@@ -1,10 +1,10 @@
 import pytest
 
-from anonimizador.detectores.detector_cep import (
+from detectores.detector_cep import (
     cep_valido,
     detectar_ceps,
 )
-from anonimizador.nucleo.utils import extrair_digitos
+from nucleo.utils import extrair_digitos
 
 
 def valores(resultado):
@@ -96,7 +96,7 @@ def test_bordas_com_hifen_ou_ponto_nao_detectam(texto):
 @pytest.mark.parametrize(
     "texto",
     [
-        "CEP:   01310100",  # 5 caracteres não-palavra (":   ") dentro do \W{0,5}
+        "CEP:    01310100",  # 5 caracteres não-palavra (":   ") dentro do \W{0,5}
         "CEP - 01310100",  # 3 caracteres (" - ") dentro do \W{0,5}
     ],
 )
@@ -109,7 +109,7 @@ def test_palavra_chave_dentro_do_limite_detecta(texto):
 @pytest.mark.parametrize(
     "texto",
     [
-        "CEP:     01310100",  # 7 caracteres não-palavra excede \W{0,5}
+        "CEP:      01310100",  # 7 caracteres não-palavra excede \W{0,5}
         "CEP (entrega): 01310100",  # letras no meio excedem \W{0,5}
     ],
 )

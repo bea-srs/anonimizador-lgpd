@@ -1,6 +1,6 @@
 import pytest
 
-from anonimizador.detectores.detector_email import detectar_emails
+from detectores.detector_email import detectar_emails
 
 
 def valores(resultado):

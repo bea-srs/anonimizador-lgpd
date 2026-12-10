@@ -1,7 +1,7 @@
 import re
 from collections.abc import Iterator
 
-from anonimizador.nucleo.deteccao import Ocorrencia, coletar_ocorrencias
+from nucleo.deteccao import Ocorrencia, coletar_ocorrencias
 
 
 def detectar_formato_emails(texto: str) -> Iterator[re.Match[str]]:

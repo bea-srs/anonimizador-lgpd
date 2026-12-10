@@ -45,7 +45,7 @@ from anonimizador.detectores.detector_email import detectar_emails
 
 texto = "CPF 529.982.247-25, e-mail ana@exemplo.com"
 
-detectar_cpfs(texto)    # [('529.982.247-25', 4, 18)]
+detectar_cpfs(texto)  # [('529.982.247-25', 4, 18)]
 detectar_emails(texto)  # [('ana@exemplo.com', 27, 42)]
 ```
 
