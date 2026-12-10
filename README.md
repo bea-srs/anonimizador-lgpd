@@ -6,6 +6,8 @@
 
 Projeto de estudo em Python que encontra dados pessoais em textos, para que possam ser mascarados antes de o texto ser guardado, compartilhado ou enviado a um modelo de linguagem. A referência é a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), e o projeto é a base de um futuro agente de proteção de dados.
 
+**ATENÇÃO:** ESTE README COBRE APENAS INFORMAÇÕES DA FASE 1. AO TÉRMINO DA FASE 2 SERÁ ATUALIZADO.
+
 Status: a Fase 1 (detectores) está concluída e a Fase 2 (transformação dos dados) está em andamento. As Fases 3 e 4 ainda estão em planejamento.
 
 ## Fases do projeto
