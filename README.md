@@ -42,8 +42,8 @@ Todos devolvem uma lista de `(valor, início, fim)`. A posição vem do objeto `
 ## Uso
 
 ```python
-from anonimizador.detectores.detector_cpf import detectar_cpfs
-from anonimizador.detectores.detector_email import detectar_emails
+from detectores.detector_cpf import detectar_cpfs
+from detectores.detector_email import detectar_emails
 
 texto = "CPF 529.982.247-25, e-mail ana@exemplo.com"
 
@@ -54,8 +54,8 @@ detectar_emails(texto)  # [('ana@exemplo.com', 27, 42)]
 Para ler um dos arquivos de exemplo:
 
 ```python
-from anonimizador.entrada.leitor import ler_texto
-from anonimizador.detectores.detector_cpf import detectar_cpfs
+from entrada.leitor import ler_texto
+from detectores.detector_cpf import detectar_cpfs
 
 texto = ler_texto("data/exemplos/texto_exemplo.txt")
 detectar_cpfs(texto)
@@ -93,19 +93,18 @@ anonimizador-lgpd/
 │       └── texto_exemplo.txt
 ├── scripts/
 │   └── gerar_dados.py
-├── src/
-│   └── anonimizador/
-│       ├── detectores/
-│       │   ├── detector_cep.py
-│       │   ├── detector_cpf.py
-│       │   ├── detector_data.py
-│       │   ├── detector_email.py
-│       │   └── detector_numero_tel.py
-│       ├── entrada/
-│       │   └── leitor.py
-│       └── nucleo/
-│           ├── deteccao.py
-│           └── utils.py
+├── src/     
+│     ├── detectores/
+│     │   ├── detector_cep.py
+│     │   ├── detector_cpf.py
+│     │   ├── detector_data.py
+│     │   ├── detector_email.py
+│     │   └── detector_numero_tel.py
+│     ├── entrada/
+│     │   └── leitor.py
+│     └── nucleo/
+│         ├── deteccao.py
+│         └── utils.py
 ├── tests/
 │   └── unitarios/
 │       └── detectores/
